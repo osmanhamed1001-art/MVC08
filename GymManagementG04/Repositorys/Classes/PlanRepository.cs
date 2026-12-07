@@ -1,4 +1,4 @@
-﻿using GymManagementG04.DbContexts;
+﻿ using GymManagementG04.DbContexts;
 using GymManagementG04.Entitys;
 using GymManagementG04.Repositorys.Interface;
 using Microsoft.EntityFrameworkCore;
