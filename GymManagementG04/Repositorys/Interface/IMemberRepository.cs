@@ -14,6 +14,9 @@ namespace GymManagementG04.Repositorys.Interface
         Task<int> GetDeleteAsync(Member member,CancellationToken ct );
 
 
+        Task<Member?> GetMemberWithCurrentMemberShipAsync(int id ,DateTime now ,CancellationToken ct=default);
+
+
 
     }
 }

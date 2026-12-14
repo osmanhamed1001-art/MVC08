@@ -4,10 +4,10 @@
     { 
         GeneraFitness=1,
 
-        Yoga,
+        Yoga=2,
 
-        Boxing,
+        Boxing=3,
 
-        CrossFit
+        CrossFit=4
     }
 }

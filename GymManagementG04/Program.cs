@@ -11,7 +11,7 @@ namespace GymManagementG04
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -21,11 +21,15 @@ namespace GymManagementG04
             builder.Services.AddScoped<IMemberShipRepository,MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository,MemberRepository>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+           
+
 
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberServic, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
 
+            builder.Services.AddScoped(typeof( IGenericRepository<>) , typeof( GenericRepository<>) );
 
             builder.Services.AddAutoMapper(options =>
             {
@@ -36,9 +40,14 @@ namespace GymManagementG04
 
 
 
-            builder.Services.AddDbContext<GymDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddDbContext<GymDbContext>
+                (options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
+
+             await app.MagrationSeedData();
+
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

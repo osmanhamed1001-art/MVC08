@@ -15,16 +15,9 @@ namespace GymManagementG04.Repositorys.Classes
         {
             _gymDb = gymDb;
         }
-
-        public async Task<bool> GetAnyAsync(Expression<Func<Trainer, bool>> expressions, CancellationToken ct = default)
+         public async Task<IEnumerable<Trainer>> GetTrainersAsync(CancellationToken ct = default)
         {
-           return await _gymDb.Trainers.AnyAsync(expressions, ct);
-        }
-
-        public async Task<int> EditTrainerAsync(Trainer trainer, CancellationToken ct = default)
-        {
-                 _gymDb.Add(trainer);
-                return await SaveAsync(ct);
+            return await _gymDb.Trainers.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer, bool>> expression, bool Tracking = false, CancellationToken ct = default)
@@ -34,21 +27,27 @@ namespace GymManagementG04.Repositorys.Classes
                          await _gymDb.Trainers.AsNoTracking().FirstOrDefaultAsync(expression, ct);
 
         }
-
-        public async Task<IEnumerable<Trainer>> GetTrainersAsync(CancellationToken ct = default)
+        public async Task<bool> GetAnyAsync(Expression<Func<Trainer, bool>> expressions, CancellationToken ct = default)
         {
-            return await _gymDb.Trainers.AsNoTracking().ToListAsync(ct);
+           return await _gymDb.Trainers.AnyAsync(expressions, ct);
         }
 
+        public async Task<int> AddTrainerAsync(Trainer trainer, CancellationToken ct = default)
+        {
+                 _gymDb.Add(trainer);
+                return await SaveAsync(ct);
+        }
+
+        public async Task<int> DeleteAsync(Trainer trainers, CancellationToken ct = default)
+        {
+            _gymDb.Remove(trainers);
+            return await SaveAsync(ct);
+        }
 
         public async Task<int> saveasync(CancellationToken ct = default)
         {
             return await SaveAsync(ct);
         }
-      
-
-
-
 
 
         private async Task<int> SaveAsync(CancellationToken ct = default)

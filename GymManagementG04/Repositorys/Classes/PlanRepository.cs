@@ -14,10 +14,12 @@ namespace GymManagementG04.Repositorys.Classes
         {
             _context= context;
         }
-        public async Task<IEnumerable<Plan>> GetAllasnyc(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllasnyc(Expression<Func<Plan, bool>>? predicate=null, CancellationToken ct = default)
         {
-          return await _context.Plans.AsNoTracking().ToListAsync(ct);
-           
+            return predicate is null ?
+                  await _context.Plans.AsNoTracking().ToListAsync(ct)
+                  : await _context.Plans.AsNoTracking().Where(predicate).ToListAsync(ct);
+              
         }
 
         public async Task<Plan?> GetById(int id, CancellationToken ct = default)

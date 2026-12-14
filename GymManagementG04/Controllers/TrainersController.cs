@@ -1,5 +1,6 @@
 ﻿using GymManagementG04.PlanViewModel.Trainer;
 using GymManagementG04.Services.Interface;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementG04.Controllers
@@ -90,6 +91,38 @@ namespace GymManagementG04.Controllers
 
                 return RedirectToAction(nameof(Details), new { id });
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+          var result=await  _trainerService.GetDetalisAsync(id, ct);
+            if (result is null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+
+            return View(result);
+        
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConforimed(int id ,CancellationToken ct = default)
+        {
+            var result = await _trainerService.DeleteaAsync(id, ct);
+            if (!result)
+            {
+                TempData["Error"] = "Trainer was not deleted.";
+            }
+            else
+            {
+                TempData["Success"] = "Trainer deleted successfully.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        
+        }
+
 
 
 

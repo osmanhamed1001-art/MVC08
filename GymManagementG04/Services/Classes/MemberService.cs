@@ -49,7 +49,7 @@ namespace GymManagementG04.Services.Classes
 
         public async Task<MemberDetailsView?> GetDetails(int id, CancellationToken ct = default)
         {
-            var memberss=await _memberRepository.GetByIdAsync(id,ct);
+            var memberss = await _memberRepository.GetMemberWithCurrentMemberShipAsync(id,DateTime.Now,ct);
 
             if(memberss is null) return null;
 
@@ -109,7 +109,7 @@ namespace GymManagementG04.Services.Classes
 
         }
 
-        public async Task<bool> UpDateMember(int id, EditViewModel editView, CancellationToken ct)
+        public async Task<bool> UpDateMember(int id, EditViewModel editView, CancellationToken ct) 
         {
             var Results = await _memberRepository.FristOrDefaultAsync(M=>M.Id== id,true,ct);
 
@@ -133,7 +133,7 @@ namespace GymManagementG04.Services.Classes
 
         }
 
-        public async Task<bool> DeleteMember(int id, CancellationToken ct)
+         public async Task<bool> DeleteMember(int id, CancellationToken ct)
         {
            var result= await _memberRepository.FristOrDefaultAsync(M => M.Id == id,true,ct);
             if(result is null) return false;
@@ -146,5 +146,9 @@ namespace GymManagementG04.Services.Classes
             return await _memberRepository.GetDeleteAsync(result, ct)>0;
 
         }
+
+
+
+
     }
 }

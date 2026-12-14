@@ -50,15 +50,25 @@ namespace GymManagementG04.Repositorys.Classes
             return  await SaveAsync(ct);
         } 
 
-
-
-
         public async Task<int> GetDeleteAsync(Member member, CancellationToken ct)
         {
             _gymDbContext.Members.Remove(member);
             return await SaveAsync(ct);
 
         }
+
+        public async Task<Member?> GetMemberWithCurrentMemberShipAsync(int id, DateTime now, CancellationToken ct = default)
+        {
+         return await _gymDbContext.Members
+                     .AsNoTracking()
+                     .Include(M => M.Plans.Where(MP => MP.EndDate > now).OrderBy(MP=>MP.StartDate).Take(1))
+                     .ThenInclude(p=>p.Plan)
+                     .FirstOrDefaultAsync(p => p.Id == id,ct);
+
+            
+        }
+
+
 
 
 
@@ -76,5 +86,6 @@ namespace GymManagementG04.Repositorys.Classes
                 return 0;
             }
         }
+
     }
 }

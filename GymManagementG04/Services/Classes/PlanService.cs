@@ -20,7 +20,7 @@ namespace GymManagementG04.Services.Classes
         public async Task<IEnumerable<Viewplan>> GetAllAsnyc(CancellationToken ct = default)
         {
 
-            var plans = await _planRepository.GetAllasnyc(ct);
+            var plans = await _planRepository.GetAllasnyc(ct:ct);
 
             var palnview = plans.Select(x => new Viewplan()
 

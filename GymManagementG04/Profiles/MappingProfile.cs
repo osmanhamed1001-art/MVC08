@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using GymManagementG04.Entitys;
 using GymManagementG04.PlanViewModel.Member;
+using GymManagementG04.PlanViewModel.MemberShip;
 using GymManagementG04.PlanViewModel.Trainer;
+using GymManagementG04.ViewModel.MemberShip;
 
 namespace GymManagementG04.Profiles
 {
@@ -10,22 +12,50 @@ namespace GymManagementG04.Profiles
         public MappingProfile()
         {
             MapMember();
-          CreateMap<Trainer, TrainerViewModel>()
-                    .ForMember(d => d.BuildingNumber, opt => opt.MapFrom(s => s.Address.BuildingNumber))
-                    .ForMember(d => d.Street, opt => opt.MapFrom(s => s.Address.Street))
-                    .ForMember(d => d.City,opt => opt.MapFrom(s => s.Address.City))
-                    .ForMember(d => d.Specialties,opt => opt.MapFrom(s => s.Specialities.ToString()))
-                    .ForMember(d => d.DateOfBirth,opt => opt.MapFrom(s => s.DateOfBrith.ToString("dd/MM/yyyy")))
-                    ;
+
+            MapTrainer();
+
+
+
+            CreateMap<MemberShip, MemberShipViewModel>()
+                .ForMember(D => D.MemberName, opt => opt.MapFrom(s => s.Member.Name))
+                .ForMember(D => D.PlanName, opt => opt.MapFrom(s => s.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+        private void MapTrainer()
+        {
+            CreateMap<Trainer, TrainerViewModel>()
+             .ForMember(d => d.BuildingNumber, opt => opt.MapFrom(s => s.Address.BuildingNumber))
+             .ForMember(d => d.Street, opt => opt.MapFrom(s => s.Address.Street))
+             .ForMember(d => d.City, opt => opt.MapFrom(s => s.Address.City))
+             .ForMember(d => d.Specialties, opt => opt.MapFrom(s => s.Specialities.ToString()))
+             .ForMember(d => d.DateOfBirth, opt => opt.MapFrom(s => s.DateOfBrith.ToString("dd/MM/yyyy")))
+             ;
 
             CreateMap<CreateTrainerViewModel, Trainer>()
-                .ForMember(D => D.Address, opt => opt.MapFrom(s =>new Address 
-                { 
-                    BuildingNumber =s.BuildingNumber,
-                    Street =s.Street,
-                    City =s.City
-                
-                
+                //.ForMember(D=>D.Specialities,opt=>opt.MapFrom(s=>s.Specialities))
+                .ForMember(D => D.Address, opt => opt.MapFrom(s => new Address
+                {
+                    BuildingNumber = s.BuildingNumber,
+                    Street = s.Street,
+                    City = s.City
+
+
                 }));
 
 
@@ -44,11 +74,7 @@ namespace GymManagementG04.Profiles
                    }
 
                    );
-
         }
-
-
-
         private void MapMember()
         {
             CreateMap<Member, ViewMember>().ForMember(D => D.Gender, opt => opt.MapFrom(s => s.Gender.ToString()));
