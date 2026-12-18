@@ -6,11 +6,11 @@ using System.Linq.Expressions;
 
 namespace GymManagementG04.Repositorys.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository :GenericRepository<Member> ,IMemberRepository
     {
         private readonly GymDbContext _gymDbContext;
 
-        public MemberRepository(GymDbContext gymDbContext)
+        public MemberRepository(GymDbContext gymDbContext) : base(gymDbContext)
         {
             _gymDbContext = gymDbContext;
         }
@@ -69,6 +69,11 @@ namespace GymManagementG04.Repositorys.Classes
         }
 
 
+        public async Task<string?> GetPhotoAsync(int memberId, CancellationToken ct = default)
+        {
+            return await _gymDbContext.Members.AsNoTracking().Where(m => m.Id == memberId).Select(m=>m.photo).FirstOrDefaultAsync(ct);
+
+        }
 
 
 

@@ -1,4 +1,5 @@
 using GymManagementG04.Models;
+using GymManagementG04.Services.Interface;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -6,9 +7,18 @@ namespace GymManagementG04.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ILogger<HomeController> logger;
+        private readonly IAnalyticaService analyticaService;
+
+        public HomeController(ILogger<HomeController> logger, IAnalyticaService analyticaService)
         {
-            return View();
+            this.logger = logger;
+            this.analyticaService = analyticaService;
+        }
+        public async Task<IActionResult> Index(CancellationToken ct = default)
+        {
+          var anal= await analyticaService.GetAnalyticaDataAsync(ct);
+            return View(anal);
         }
 
         public IActionResult Privacy()

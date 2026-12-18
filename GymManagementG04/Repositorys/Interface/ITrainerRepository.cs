@@ -1,10 +1,11 @@
 ﻿using GymManagementG04.Entitys;
+using GymManagementG04.Repositorys.Classes;
 using Microsoft.AspNetCore.Components.Forms;
 using System.Linq.Expressions;
 
 namespace GymManagementG04.Repositorys.Interface
 {
-    public interface ITrainerRepository
+    public interface ITrainerRepository: IGenericRepository<Trainer>
     {
         Task<IEnumerable<Trainer>> GetTrainersAsync(CancellationToken ct =default);
         Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer,bool>> expression,bool Tracking=false, CancellationToken ct = default);

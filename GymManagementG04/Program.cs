@@ -21,6 +21,7 @@ namespace GymManagementG04
             builder.Services.AddScoped<IMemberShipRepository,MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository,MemberRepository>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ISessionRepositorycs, SessionRepository>();
            
 
 
@@ -28,6 +29,10 @@ namespace GymManagementG04
             builder.Services.AddScoped<IMemberServic, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IAnalyticaService, AnalyticaService>();
+
 
             builder.Services.AddScoped(typeof( IGenericRepository<>) , typeof( GenericRepository<>) );
 

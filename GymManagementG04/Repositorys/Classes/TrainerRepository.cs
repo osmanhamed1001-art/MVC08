@@ -6,12 +6,12 @@ using System.Linq.Expressions;
 
 namespace GymManagementG04.Repositorys.Classes
 {
-    public class TrainerRepository : ITrainerRepository
+    public class TrainerRepository : GenericRepository<Trainer>, ITrainerRepository
         
     {
         private readonly GymDbContext _gymDb;
 
-        public TrainerRepository(GymDbContext gymDb)
+        public TrainerRepository(GymDbContext gymDb):base(gymDb)
         {
             _gymDb = gymDb;
         }

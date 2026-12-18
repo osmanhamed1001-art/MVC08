@@ -9,10 +9,12 @@ namespace GymManagementG04.Controllers
     public class MembersController : Controller
     {
         private readonly IMemberServic _memberServic;
+        private readonly IAttachmentService _attachmentService;
 
-        public MembersController( IMemberServic memberServic)
+        public MembersController( IMemberServic memberServic,IAttachmentService attachmentService)
         {
             _memberServic = memberServic;
+            this._attachmentService = attachmentService;
         }
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken ct = default)
@@ -122,6 +124,16 @@ namespace GymManagementG04.Controllers
                return RedirectToAction("Index");
 
             
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id, CancellationToken ct = default)
+        {
+            var photo = await _memberServic.GetMemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photo)) return NotFound();
+          var file =  _attachmentService.GetFile(photo, "MembersPictures");
+            if (file! is null) return NotFound();
+            return File(file.Value.Stream, file.Value.contentType);
         }
 
     }

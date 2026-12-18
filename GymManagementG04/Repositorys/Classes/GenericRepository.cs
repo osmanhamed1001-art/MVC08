@@ -79,8 +79,11 @@ namespace GymManagementG04.Repositorys.Classes
             }
         }
 
-        
-
-       
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? expression, CancellationToken ct = default)
+        {
+            return expression is null ?
+                await _gymDbContext.Set<TEntity>().CountAsync(ct):
+                await _gymDbContext.Set<TEntity>().CountAsync(expression,ct);
+        }
     }
 }

@@ -6,11 +6,11 @@ using System.Linq.Expressions;
 
 namespace GymManagementG04.Repositorys.Classes
 {
-    public class PlanRepository : IplanRepository
+    public class PlanRepository : GenericRepository<Plan>,IplanRepository
     {
         private readonly GymDbContext _context ;
 
-        public PlanRepository(GymDbContext context)
+        public PlanRepository(GymDbContext context):base(context)
         {
             _context= context;
         }

@@ -12,5 +12,7 @@ namespace GymManagementG04.Services.Interface
         Task<bool> UpDateMember(int id, EditViewModel editView, CancellationToken ct);
         Task<bool> DeleteMember(int id, CancellationToken ct);
 
+       Task<string?>GetMemberPhotoAsync(int MemberId, CancellationToken ct = default);
+
     }
 }

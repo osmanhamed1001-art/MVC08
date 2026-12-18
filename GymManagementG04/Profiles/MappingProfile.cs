@@ -4,6 +4,7 @@ using GymManagementG04.PlanViewModel.Member;
 using GymManagementG04.PlanViewModel.MemberShip;
 using GymManagementG04.PlanViewModel.Trainer;
 using GymManagementG04.ViewModel.MemberShip;
+using GymManagementG04.ViewModel.Session;
 
 namespace GymManagementG04.Profiles
 {
@@ -15,14 +16,10 @@ namespace GymManagementG04.Profiles
 
             MapTrainer();
 
+            MapMamberShip();
 
+            MapSession();
 
-            CreateMap<MemberShip, MemberShipViewModel>()
-                .ForMember(D => D.MemberName, opt => opt.MapFrom(s => s.Member.Name))
-                .ForMember(D => D.PlanName, opt => opt.MapFrom(s => s.Plan.Name));
-
-            CreateMap<Member, MemberSelectListViewModel>();
-            CreateMap<Plan, PlanSelectListViewModel>();
 
 
 
@@ -33,10 +30,31 @@ namespace GymManagementG04.Profiles
 
 
 
+        private void MapSession()
+        {
+
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(D => D.TrainerName, opt => opt.MapFrom(s => s.Trainer.Name));
+
+            CreateMap<Trainer, TrainerSelectViewModel>();
+            CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap< UpdateSessionViewModel, Session>();
 
 
+        }
 
 
+        private void MapMamberShip()
+        {
+            CreateMap<MemberShip, MemberShipViewModel>()
+             .ForMember(D => D.MemberName, opt => opt.MapFrom(s => s.Member.Name))
+             .ForMember(D => D.PlanName, opt => opt.MapFrom(s => s.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
+        }
         private void MapTrainer()
         {
             CreateMap<Trainer, TrainerViewModel>()
