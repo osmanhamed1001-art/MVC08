@@ -1,10 +1,13 @@
 ﻿using GymManagementG04.PlanViewModel.Trainer;
 using GymManagementG04.Services.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementG04.Controllers
 {
+    [Authorize(Roles = "SuperAdmin")]
+
     public class TrainersController:Controller
     {
         private readonly ITrainerService _trainerService;

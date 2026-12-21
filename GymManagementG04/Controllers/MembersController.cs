@@ -1,11 +1,13 @@
 ﻿using GymManagementG04.PlanViewModel.Member;
 using GymManagementG04.Services.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementG04.Controllers
 {
+    [Authorize]
     public class MembersController : Controller
     {
         private readonly IMemberServic _memberServic;

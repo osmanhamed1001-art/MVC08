@@ -4,11 +4,13 @@ using GymManagementG04.PlanViewModel.Plan;
 using GymManagementG04.Repositorys.Classes;
 using GymManagementG04.Repositorys.Interface;
 using GymManagementG04.Services.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementG04.Controllers
 {
+
     public class PlanController : Controller
     {
         private readonly IPlanService _planService;
@@ -17,7 +19,7 @@ namespace GymManagementG04.Controllers
         {
           _planService = planService;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index(CancellationToken ct)
         {
             var palnview =await _planService.GetAllAsnyc(ct);
@@ -32,8 +34,8 @@ namespace GymManagementG04.Controllers
 
         }
 
-
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
             var PlanViewModel= await _planService.GetPlanToUpdate(id,ct);
@@ -47,8 +49,10 @@ namespace GymManagementG04.Controllers
             return View(PlanViewModel);
         }
          
-        [ValidateAntiForgeryToken]
         [HttpPost]
+        [Authorize(Roles = "SuperAdmin")]
+        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult> EditAsync([FromRoute]int id,EditPlanVievmodel plan , CancellationToken ct)
         {
             if (!ModelState.IsValid)  return View(plan);
@@ -71,6 +75,8 @@ namespace GymManagementG04.Controllers
             
         }
         [HttpPost]
+        [Authorize(Roles = "SuperAdmin")]
+
         public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct) 
         {
             var result=await _planService.ToggleUpdateStatusAsync(id,ct);

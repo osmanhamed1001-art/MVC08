@@ -1,5 +1,7 @@
 ﻿using GymManagementG04.DataSeeding;
 using GymManagementG04.DbContexts;
+using GymManagementG04.Entitys.Identitys;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Runtime.CompilerServices;
 
@@ -22,6 +24,11 @@ namespace GymManagementG04
 
 
            await GymDataSeeding.SeedAsync(dbContext, folderPath);
+
+           var userManager= scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+           var roleManager= scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+
+           await IdentityDateSeeding.IdentitySeedAsync(userManager, roleManager);
             return app;
 
         }

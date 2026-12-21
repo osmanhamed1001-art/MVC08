@@ -1,9 +1,11 @@
 using GymManagementG04.DbContexts;
+using GymManagementG04.Entitys.Identitys;
 using GymManagementG04.Profiles;
 using GymManagementG04.Repositorys.Classes;
 using GymManagementG04.Repositorys.Interface;
 using GymManagementG04.Services.Classes;
 using GymManagementG04.Services.Interface;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -36,17 +38,28 @@ namespace GymManagementG04
 
             builder.Services.AddScoped(typeof( IGenericRepository<>) , typeof( GenericRepository<>) );
 
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>
+                ( config => 
+                { config.User.RequireUniqueEmail = true;
+                    config.Password.RequiredLength = 6;
+                    config.Lockout.MaxFailedAccessAttempts = 5;
+                    config.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(3);
+
+                } ).AddEntityFrameworkStores<GymDbContext>().AddDefaultTokenProviders();
+
+
+
             builder.Services.AddAutoMapper(options =>
             {
                 options.AddProfile(new MappingProfile());
             });
 
-
-
-
-
             builder.Services.AddDbContext<GymDbContext>
                 (options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+
+
 
             var app = builder.Build();
 
@@ -64,7 +77,7 @@ namespace GymManagementG04
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
